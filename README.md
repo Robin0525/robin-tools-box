@@ -1,0 +1,177 @@
+# ROBIN 工具箱
+
+ROBIN 工具箱是一个面向 Windows 10/11 的本地系统小工具管理器，用于统一归档、配置、启用、停用和分发个人开发的系统功能。
+
+当前内置两个模块：
+
+1. **路径复制右键菜单**：为文件、文件夹和 `.lnk` 快捷方式提供 4 个静默复制路径命令。
+2. **定时重启与应用恢复**：周期重启 Windows，并在用户登录后恢复 Hermes 与指定数量的微信实例。
+
+## 安全边界
+
+- 主程序启动和“刷新”不会自动写注册表、创建计划任务或重启电脑；打包版首次启动会在 `%LOCALAPPDATA%\ROBINToolbox\modules` 初始化内置模块文件，版本升级时会更新同名内置模块。
+- 启用/停用必须由用户点击；高风险模块还会二次确认。
+- 不请求、不存储、不输入 Windows 密码、PIN、二维码、2FA 或其他凭据。
+- 定时重启模块的“测试/预览”永远是 dry-run，不会重启。
+- “取消待重启”执行 `shutdown.exe /a`，必须二次确认。
+- 右键菜单只写当前用户的 `HKCU\Software\Classes`，不需要管理员权限。
+- 停用只删除 ROBIN 明确拥有的注册表键和计划任务；旧版或第三方同名资源默认保留。
+
+## 快速开始
+
+要求：Windows 10/11、Python 3.11+。
+
+```bash
+python run.py
+```
+
+只读检查现有模块和状态：
+
+```bash
+python run.py --check
+```
+
+运行测试：
+
+```bash
+python -m pytest -q
+```
+
+## 界面功能
+
+- 左侧按“全部 / 资源管理器 / 系统自动化”分类
+- 顶部关键字搜索
+- 模块卡片显示名称、版本、描述和状态
+- 启用、停用、配置、详情
+- 打开模块目录
+- 导出单个模块 ZIP
+- 底部操作日志
+
+## 模块目录结构
+
+```text
+src/robin_toolbox/modules/<module_id>/
+├── manifest.json
+├── module.py
+└── assets/
+```
+
+`manifest.json` 必须包含：
+
+```json
+{
+  "id": "example_tool",
+  "name": "示例工具",
+  "category": "其他",
+  "description": "一句话说明",
+  "version": "1.0.0",
+  "author": "ROBIN",
+  "danger_level": "low",
+  "entrypoint": "module:ExampleToolModule"
+}
+```
+
+模块类应提供：
+
+- `status()`：只读状态检测
+- `enable()`：显式启用
+- `disable()`：显式停用
+- `get_config()` / `set_config()`：配置读写
+- `details()`：详情和安全说明
+
+开发新模块时复制 `examples/module_template`，将目录名与 manifest 的 `id` 保持一致，然后放入 `src/robin_toolbox/modules` 并刷新。完整说明见 [docs/DEVELOPING_MODULES.md](docs/DEVELOPING_MODULES.md)。
+
+打包版首次运行会把内置模块复制到：
+
+```text
+%LOCALAPPDATA%\ROBINToolbox\modules
+```
+
+该目录是可编辑、可追加的持久模块目录。用户自行添加的模块不会被更新程序删除；只有内置模块版本号变化时才会更新同名内置模块。
+
+## 数据位置
+
+```text
+%LOCALAPPDATA%\ROBINToolbox\
+├── config/       # 模块配置
+├── modules/      # 打包版持久模块目录
+└── modules/...   # 模块运行资源
+```
+
+源码、测试和模块模板位于本项目；运行时配置不会写入源码仓库。
+
+## 现有功能迁移
+
+### 路径复制右键菜单
+
+工具箱能识别旧目录：
+
+```text
+%LOCALAPPDATA%\hermes\scripts
+```
+
+显示“检测到旧版”时，点击启用会部署 ROBIN 运行资源并迁移 4 个已知旧键。只有命令确实指向旧 Hermes 脚本目录时才会移除旧键；其他同名注册项会保留。
+
+### 定时重启与应用恢复
+
+工具箱兼容检测：
+
+```text
+%LOCALAPPDATA%\HermesAutomation
+\Hermes Automation\Restart Every 3 Days
+\Hermes Automation\Restore Apps After Logon
+```
+
+旧任务只读识别，不会在启动时覆盖。显式启用 ROBIN 版本会按当前配置重新注册两个任务。登录后恢复必须等 Windows 用户进入桌面；工具箱不负责自动登录。
+
+## 构建 EXE
+
+先安装开发依赖：
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+然后运行任一脚本：
+
+```bat
+build.bat
+```
+
+或：
+
+```powershell
+.\build.ps1
+```
+
+目标产物：
+
+```text
+dist\ROBIN工具箱.exe
+release\ROBIN工具箱-1.0.0.zip
+```
+
+ZIP 包包含 EXE、README 和模块源码，便于分发与二次开发。
+
+## 项目结构
+
+```text
+run.py
+pyproject.toml
+src/robin_toolbox/
+├── app.py
+├── core.py
+├── backends.py
+├── runner.py
+└── modules/
+tests/
+docs/
+examples/module_template/
+```
+
+## 分发建议
+
+- 普通使用者：分发 `release/ROBIN工具箱-1.0.0.zip`。
+- 开发者：分发完整源码仓库。
+- 接收者第一次启动时不会自动启用任何模块。
+- 启用系统自动化前，应先核对重启时间、应用路径和未保存文件风险。

@@ -1,0 +1,291 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+from .backends import ScheduledTasksBackend, WindowsRegistryBackend
+from .core import ConfigStore, ModuleRegistry, export_module_zip
+from .runner import CommandRunner
+
+
+def bundled_modules_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys._MEIPASS) / "robin_toolbox" / "modules"
+    return Path(__file__).with_name("modules")
+
+
+def app_data_dir() -> Path:
+    return Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "ROBINToolbox"
+
+
+def prepare_modules_catalog(data_root: Path, bundled: Path) -> Path:
+    """Create the persistent module catalog used by a packaged application.
+
+    Built-ins are copied on first use and refreshed only when their manifest
+    version changes. User-added directories are never removed or overwritten.
+    """
+    catalog = Path(data_root) / "modules"
+    catalog.mkdir(parents=True, exist_ok=True)
+    if not bundled.exists():
+        return catalog
+    for source in (path for path in bundled.iterdir() if path.is_dir()):
+        source_manifest = source / "manifest.json"
+        if not source_manifest.exists():
+            continue
+        target = catalog / source.name
+        refresh = not target.exists()
+        if target.exists() and (target / "manifest.json").exists():
+            try:
+                source_version = json.loads(source_manifest.read_text(encoding="utf-8")).get("version")
+                target_version = json.loads((target / "manifest.json").read_text(encoding="utf-8")).get("version")
+                refresh = source_version != target_version
+            except (OSError, ValueError):
+                refresh = False
+        if refresh:
+            if target.exists():
+                shutil.rmtree(target)
+            shutil.copytree(source, target)
+    return catalog
+
+
+class ToolboxService:
+    def __init__(self, registry: ModuleRegistry):
+        self.registry = registry
+        self._status = {}
+
+    def refresh(self):
+        loaded = self.registry.discover()
+        self._status = {item.manifest.id: item.instance.status() for item in loaded}
+        return self.cards()
+
+    def cards(self, query="", category="全部"):
+        result = []
+        for item in self.registry.filter(query, category):
+            m = item.manifest
+            result.append({"id": m.id, "name": m.name, "category": m.category,
+                           "description": m.description, "version": m.version,
+                           "author": m.author, "danger_level": m.danger_level,
+                           "status": self._status.get(m.id, {"state": "unknown", "label": "未知"})})
+        return result
+
+    def _item(self, module_id):
+        return next(item for item in self.registry.modules if item.manifest.id == module_id)
+
+    def enable(self, module_id, **kwargs):
+        result = self._item(module_id).instance.enable(**kwargs)
+        self._status[module_id] = self._item(module_id).instance.status()
+        return result
+
+    def disable(self, module_id):
+        result = self._item(module_id).instance.disable()
+        self._status[module_id] = self._item(module_id).instance.status()
+        return result
+
+    def export(self, module_id, destination_dir):
+        item = self._item(module_id)
+        destination = Path(destination_dir) / f"{module_id}-{item.manifest.version}.zip"
+        return export_module_zip(item.path, destination)
+
+
+def create_context():
+    root = app_data_dir()
+    runner = CommandRunner()
+    return {"local_appdata": root.parent, "config_store": ConfigStore(root),
+            "registry": WindowsRegistryBackend(), "tasks": ScheduledTasksBackend(runner),
+            "runner": runner}
+
+
+def create_service(context=None):
+    actual_context = context or create_context()
+    modules = bundled_modules_dir()
+    if getattr(sys, "frozen", False):
+        modules = prepare_modules_catalog(app_data_dir(), modules)
+    return ToolboxService(ModuleRegistry(modules, actual_context))
+
+
+class RobinToolboxApp:
+    def __init__(self, root, service: ToolboxService):
+        import tkinter as tk
+        from tkinter import ttk
+        self.tk, self.ttk, self.root, self.service = tk, ttk, root, service
+        root.title("ROBIN 工具箱")
+        root.geometry("1060x720")
+        root.minsize(880, 600)
+        self.query = tk.StringVar(); self.category = tk.StringVar(value="全部")
+        self.status_text = tk.StringVar(value="就绪 · 主程序不会自动修改系统")
+        self._style(); self._layout(); self.refresh()
+
+    def _style(self):
+        s = self.ttk.Style()
+        if "vista" in s.theme_names(): s.theme_use("vista")
+        s.configure("Title.TLabel", font=("Microsoft YaHei UI", 20, "bold"), foreground="#172033")
+        s.configure("Subtitle.TLabel", font=("Microsoft YaHei UI", 10), foreground="#667085")
+        s.configure("Card.TFrame", background="#ffffff", relief="solid", borderwidth=1)
+        s.configure("CardTitle.TLabel", background="#ffffff", font=("Microsoft YaHei UI", 13, "bold"))
+        s.configure("CardText.TLabel", background="#ffffff", foreground="#667085")
+        s.configure("Badge.TLabel", font=("Microsoft YaHei UI", 9, "bold"), padding=(8, 3))
+        s.configure("Nav.TButton", font=("Microsoft YaHei UI", 10), anchor="w", padding=(12, 9))
+
+    def _layout(self):
+        ttk = self.ttk
+        main = ttk.Frame(self.root, padding=0); main.pack(fill="both", expand=True)
+        sidebar = ttk.Frame(main, padding=16, width=210); sidebar.pack(side="left", fill="y"); sidebar.pack_propagate(False)
+        ttk.Label(sidebar, text="ROBIN", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(sidebar, text="工具箱", style="Subtitle.TLabel").pack(anchor="w", pady=(0, 20))
+        for category in ("全部", "资源管理器", "系统自动化"):
+            ttk.Button(sidebar, text=category, style="Nav.TButton", command=lambda c=category: self.set_category(c)).pack(fill="x", pady=2)
+        ttk.Separator(sidebar).pack(fill="x", pady=14)
+        ttk.Button(sidebar, text="刷新模块", command=self.refresh).pack(fill="x", pady=3)
+        ttk.Button(sidebar, text="开发新模块", command=self.development_help).pack(fill="x", pady=3)
+        ttk.Button(sidebar, text="关于", command=self.about).pack(fill="x", pady=3)
+
+        content = ttk.Frame(main, padding=(24, 18)); content.pack(side="left", fill="both", expand=True)
+        header = ttk.Frame(content); header.pack(fill="x")
+        titlebox = ttk.Frame(header); titlebox.pack(side="left", fill="x", expand=True)
+        ttk.Label(titlebox, text="ROBIN 工具箱", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(titlebox, text="集中管理 Windows 实用功能 · 插件目录可随时刷新", style="Subtitle.TLabel").pack(anchor="w")
+        search = ttk.Entry(header, textvariable=self.query, width=30); search.pack(side="right", padx=(12,0), pady=8)
+        search.bind("<KeyRelease>", lambda e: self.render())
+        self.cards_frame = ttk.Frame(content); self.cards_frame.pack(fill="both", expand=True, pady=(18, 10))
+        log_frame = ttk.LabelFrame(content, text="状态与日志", padding=8); log_frame.pack(fill="x")
+        self.log = self.tk.Text(log_frame, height=5, relief="flat", bg="#f7f8fa", state="disabled", font=("Consolas", 9))
+        self.log.pack(fill="x")
+        ttk.Label(content, textvariable=self.status_text, style="Subtitle.TLabel").pack(anchor="w", pady=(6,0))
+
+    def write_log(self, text):
+        self.log.configure(state="normal"); self.log.insert("end", text + "\n"); self.log.see("end"); self.log.configure(state="disabled")
+        self.status_text.set(text)
+
+    def set_category(self, category): self.category.set(category); self.render()
+
+    def refresh(self):
+        try:
+            cards = self.service.refresh()
+            self.write_log(f"只读检测完成：发现 {len(cards)} 个模块")
+            for error in self.service.registry.errors: self.write_log("模块错误：" + error)
+            self.render()
+        except Exception as exc:
+            self.write_log("刷新失败：" + str(exc))
+
+    def render(self):
+        for child in self.cards_frame.winfo_children(): child.destroy()
+        cards = self.service.cards(self.query.get(), self.category.get())
+        for index, card in enumerate(cards):
+            frame = self.ttk.Frame(self.cards_frame, style="Card.TFrame", padding=16)
+            frame.grid(row=index // 2, column=index % 2, sticky="nsew", padx=6, pady=6)
+            self.cards_frame.columnconfigure(index % 2, weight=1)
+            top = self.ttk.Frame(frame, style="Card.TFrame"); top.pack(fill="x")
+            self.ttk.Label(top, text=card["name"], style="CardTitle.TLabel").pack(side="left")
+            self.ttk.Label(top, text=card["status"].get("label", "未知"), style="Badge.TLabel").pack(side="right")
+            self.ttk.Label(frame, text=card["category"] + "  ·  v" + card["version"], style="CardText.TLabel").pack(anchor="w", pady=(7,2))
+            self.ttk.Label(frame, text=card["description"], style="CardText.TLabel", wraplength=350).pack(anchor="w", pady=(0,12))
+            buttons = self.ttk.Frame(frame, style="Card.TFrame"); buttons.pack(fill="x")
+            enabled = card["status"].get("state") == "enabled"
+            self.ttk.Button(buttons, text="停用" if enabled else "启用", command=lambda c=card, e=enabled: self.toggle(c, e)).pack(side="left")
+            self.ttk.Button(buttons, text="配置", command=lambda mid=card["id"]: self.configure_module(mid)).pack(side="left", padx=5)
+            self.ttk.Button(buttons, text="详情", command=lambda mid=card["id"]: self.details(mid)).pack(side="left")
+            self.ttk.Button(buttons, text="⋯", width=3, command=lambda mid=card["id"]: self.more(mid)).pack(side="right")
+        if not cards: self.ttk.Label(self.cards_frame, text="没有匹配的模块").pack(pady=60)
+
+    def toggle(self, card, enabled):
+        from tkinter import messagebox
+        action = "停用" if enabled else "启用"
+        migrate_legacy = False
+        if not enabled and card["id"] == "scheduled_restart_restore" and card["status"].get("state") == "legacy":
+            migrate_legacy = messagebox.askyesno(
+                "迁移旧版计划任务",
+                "检测到旧版 HermesAutomation 计划任务。\n\n"
+                "继续会用当前 ROBIN 配置替换这两个旧任务，但不会立即重启电脑。\n"
+                "是否明确确认迁移？",
+            )
+            if not migrate_legacy:
+                return
+        elif card["danger_level"] == "high" and not messagebox.askyesno(
+                "高风险操作确认", f"{action}“{card['name']}”？\n此操作会更改计划任务，但不会立即重启。"):
+            return
+        try:
+            if enabled:
+                result = self.service.disable(card["id"])
+            elif migrate_legacy:
+                result = self.service.enable(card["id"], migrate_legacy=True)
+            else:
+                result = self.service.enable(card["id"])
+            self.write_log(result.get("message", action + "完成")); self.refresh()
+        except Exception as exc: messagebox.showerror("操作失败", str(exc))
+
+    def details(self, module_id):
+        from tkinter import messagebox
+        item = self.service._item(module_id); details = item.instance.details()
+        messagebox.showinfo(item.manifest.name + " · 详情", json.dumps(details, ensure_ascii=False, indent=2))
+
+    def configure_module(self, module_id):
+        from tkinter import messagebox
+        item = self.service._item(module_id); module = item.instance
+        config = module.get_config()
+        if not config:
+            messagebox.showinfo("配置", "此模块无需额外配置。"); return
+        win = self.tk.Toplevel(self.root); win.title(item.manifest.name + " · 配置"); win.transient(self.root); win.grab_set()
+        labels = {"interval_days":"间隔天数", "restart_time":"重启时间", "warning_minutes":"提醒分钟",
+                  "hermes_exe":"Hermes exe", "wechat_exe":"微信 exe", "wechat_instances":"微信实例数", "click_login_button":"点击明确登录按钮"}
+        variables = {}
+        for row, (key, value) in enumerate(config.items()):
+            self.ttk.Label(win, text=labels.get(key, key)).grid(row=row, column=0, sticky="w", padx=12, pady=7)
+            if isinstance(value, bool):
+                var = self.tk.BooleanVar(value=value); self.ttk.Checkbutton(win, variable=var).grid(row=row, column=1, sticky="w")
+            else:
+                var = self.tk.StringVar(value=str(value)); self.ttk.Entry(win, textvariable=var, width=48).grid(row=row, column=1, padx=12, pady=7)
+            variables[key] = var
+        def save():
+            try:
+                values = {}
+                for key, var in variables.items():
+                    value = var.get()
+                    values[key] = int(value) if key in ("interval_days", "warning_minutes", "wechat_instances") else value
+                module.set_config(values); self.write_log("配置已保存（不会自动启用）"); win.destroy()
+            except Exception as exc: messagebox.showerror("配置无效", str(exc), parent=win)
+        row = len(config); actions = self.ttk.Frame(win); actions.grid(row=row, column=0, columnspan=2, pady=14)
+        self.ttk.Button(actions, text="保存", command=save).pack(side="left", padx=4)
+        if hasattr(module, "preview"):
+            self.ttk.Button(actions, text="测试/预览（dry-run）", command=lambda: messagebox.showinfo("安全预览", module.preview()["message"], parent=win)).pack(side="left", padx=4)
+            def cancel():
+                if messagebox.askyesno("确认", "执行 shutdown /a 取消当前待重启？", parent=win):
+                    messagebox.showinfo("结果", module.cancel_pending_restart(confirmed=True)["message"] or "命令已执行", parent=win)
+            self.ttk.Button(actions, text="取消待重启", command=cancel).pack(side="left", padx=4)
+
+    def more(self, module_id):
+        from tkinter import filedialog, messagebox
+        item = self.service._item(module_id)
+        choice = messagebox.askyesno("模块操作", "选择“是”打开模块目录；选择“否”导出模块 zip。")
+        if choice:
+            os.startfile(item.path)
+        else:
+            folder = filedialog.askdirectory(title="选择导出目录")
+            if folder: self.write_log("已导出：" + str(self.service.export(module_id, folder)))
+
+    def about(self):
+        from tkinter import messagebox
+        messagebox.showinfo("关于 ROBIN 工具箱", "ROBIN 工具箱 1.0.0\nWindows 10 · Python + Tkinter\n本地运行，不收集密码或 PIN。")
+
+    def development_help(self):
+        from tkinter import messagebox
+        path = Path(__file__).parents[2] / "docs" / "DEVELOPING_MODULES.md"
+        if path.exists(): os.startfile(path)
+        else: messagebox.showinfo("开发新模块", "复制 examples/module_template 到 modules 目录，填写 manifest.json 后刷新。")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="ROBIN 工具箱")
+    parser.add_argument("--check", action="store_true", help="只读发现模块并输出状态")
+    args = parser.parse_args(argv)
+    service = create_service()
+    if args.check:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        print(json.dumps(service.refresh(), ensure_ascii=False, indent=2))
+        return 0
+    import tkinter as tk
+    root = tk.Tk(); RobinToolboxApp(root, service); root.mainloop(); return 0

@@ -1,0 +1,10 @@
+{
+  "id": "scheduled_restart_restore",
+  "name": "定时重启与应用恢复",
+  "category": "系统自动化",
+  "description": "按周期安全计划重启，并在用户登录后恢复 Hermes 和微信",
+  "version": "1.0.0",
+  "author": "ROBIN",
+  "danger_level": "high",
+  "entrypoint": "module:ScheduledRestartRestoreModule"
+}
