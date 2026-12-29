@@ -1,0 +1,106 @@
+{
+  "version": "V1",
+  "prefix": "giftbox-v1-",
+  "input_groups": {
+    "product-a": "giftbox-v1-product-a",
+    "product-b": "giftbox-v1-product-b",
+    "product-c": "giftbox-v1-product-c",
+    "sleeve": "giftbox-v1-sleeve",
+    "box": "giftbox-v1-box"
+  },
+  "group_members": {
+    "giftbox-v1-product-a": [
+      "giftbox-v1-product-a-info",
+      "giftbox-v1-product-a-image-1",
+      "giftbox-v1-product-a-image-2"
+    ],
+    "giftbox-v1-product-b": [
+      "giftbox-v1-product-b-info",
+      "giftbox-v1-product-b-image-1",
+      "giftbox-v1-product-b-image-2"
+    ],
+    "giftbox-v1-product-c": [
+      "giftbox-v1-product-c-info",
+      "giftbox-v1-product-c-image-1",
+      "giftbox-v1-product-c-image-2"
+    ],
+    "giftbox-v1-sleeve": [
+      "giftbox-v1-sleeve-info",
+      "giftbox-v1-sleeve-image-1",
+      "giftbox-v1-sleeve-image-2"
+    ],
+    "giftbox-v1-box": [
+      "giftbox-v1-box-info",
+      "giftbox-v1-box-image-1",
+      "giftbox-v1-box-image-2"
+    ],
+    "giftbox-v1-master-group": [
+      "giftbox-v1-master-open",
+      "giftbox-v1-master-closed"
+    ]
+  },
+  "master_group": "giftbox-v1-master-group",
+  "config_ids": [
+    "giftbox-v1-master-open-config",
+    "giftbox-v1-master-closed-config",
+    "giftbox-v1-shot-01-config",
+    "giftbox-v1-shot-02-config",
+    "giftbox-v1-shot-03-config",
+    "giftbox-v1-shot-04-config",
+    "giftbox-v1-shot-05-config",
+    "giftbox-v1-shot-06-config",
+    "giftbox-v1-shot-07-config",
+    "giftbox-v1-shot-08-config",
+    "giftbox-v1-shot-09-config"
+  ],
+  "shots": [
+    {
+      "number": "01",
+      "title": "合盖展示定制腰封",
+      "config_id": "giftbox-v1-shot-01-config"
+    },
+    {
+      "number": "02",
+      "title": "开盖展示三件组装产品",
+      "config_id": "giftbox-v1-shot-02-config"
+    },
+    {
+      "number": "03",
+      "title": "产品 A 的真实细节",
+      "config_id": "giftbox-v1-shot-03-config"
+    },
+    {
+      "number": "04",
+      "title": "产品 B 的真实细节",
+      "config_id": "giftbox-v1-shot-04-config"
+    },
+    {
+      "number": "05",
+      "title": "产品 C 的真实细节",
+      "config_id": "giftbox-v1-shot-05-config"
+    },
+    {
+      "number": "06",
+      "title": "双手捧起礼盒",
+      "config_id": "giftbox-v1-shot-06-config"
+    },
+    {
+      "number": "07",
+      "title": "符合赠礼场合的场景",
+      "config_id": "giftbox-v1-shot-07-config"
+    },
+    {
+      "number": "08",
+      "title": "礼盒真实尺寸图",
+      "config_id": "giftbox-v1-shot-08-config"
+    },
+    {
+      "number": "09",
+      "title": "定制腰封平面展示",
+      "config_id": "giftbox-v1-shot-09-config"
+    }
+  ],
+  "node_count": 52,
+  "connection_count": 92,
+  "generation_triggered": false
+}

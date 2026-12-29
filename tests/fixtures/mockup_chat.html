@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>ROBIN local conversation fixture</title></head>
+<body><input id="wrong-history-uploader" type="file" accept="image/*" multiple><main><h1>Existing conversation</h1><div id="messages"></div>
+<form><input type="file" accept="image/*" multiple><div id="attachments"></div>
+<div id="prompt-textarea" contenteditable="true" role="textbox" style="border:1px solid #ddd;min-height:50px"></div>
+<button type="button" data-testid="send-button" aria-label="Send prompt">Send</button></form></main>
+<script>
+// Simulate a rich editor that commits paragraph DOM asynchronously.
+const richEditor = document.querySelector('#prompt-textarea');
+richEditor.addEventListener('input', event => {
+  if (event.inputType !== 'insertText' || typeof event.data !== 'string') return;
+  window.modelPrompt = event.data;
+  setTimeout(() => {
+    richEditor.replaceChildren(...window.modelPrompt.split('\n').map(line => {
+      const paragraph = document.createElement('p'); paragraph.textContent = line;
+      if (!line) paragraph.innerHTML = '<br class="ProseMirror-trailingBreak">';
+      return paragraph;
+    }));
+  }, 150);
+});
+const files = [], uploads = [], order = [];
+window.fixture = {files, uploads, order, sends:0, wrongUploads:0};
+window.fixtureHistory = [];
+let messageIndex = 0;
+function message(role, id, text, image) {
+  const article = document.createElement('article');
+  article.setAttribute('data-testid', 'conversation-turn-' + messageIndex++);
+  const heading = document.createElement('h5');
+  heading.className = 'sr-only'; heading.textContent = role === 'user' ? 'You said:' : 'ChatGPT said:';
+  const div = document.createElement('div');
+  div.textContent = text;
+  if (image) { const img = document.createElement('img'); img.src=image; img.width=300; div.append(img); }
+  article.append(heading, div); document.querySelector('#messages').append(article);
+}
+message('user', 'old-user', 'An older request', window.TEST_IMAGES[0]);
+message('assistant', 'old-assistant', 'An older generated image', window.TEST_IMAGES[0]);
+// A request already sent by 0.1.4. Its baseline was persisted as 0/null
+// because that adapter did not recognize conversation-turn articles.
+message('user', 'legacy-user', window.TEST_PROMPT, window.TEST_IMAGES[0]);
+message('assistant', 'legacy-assistant', 'Already generated image', window.TEST_IMAGES[1]);
+document.querySelector('#wrong-history-uploader').addEventListener('change', () => fixture.wrongUploads++);
+document.querySelector('form input').addEventListener('change', event => {
+  for(const file of event.target.files) {
+    files.push(file); uploads.push(file.name); order.push('upload:' + file.name);
+    const preview = document.createElement('div'); preview.setAttribute('data-testid','file-thumbnail');
+    preview.textContent=file.name; document.querySelector('#attachments').append(preview);
+  }
+  event.target.value = '';
+});
+document.querySelector('[data-testid="send-button"]').addEventListener('click', () => {
+  const turn = ++fixture.sends; order.push('send');
+  fixture.prompt = window.modelPrompt;
+  fixtureHistory.push({uploads:[...uploads], prompt:fixture.prompt, order:[...order]});
+  message('user', 'user-' + turn, fixture.prompt, window.TEST_IMAGES[0]);
+  const stop=document.createElement('button'); stop.type='button'; stop.setAttribute('data-testid','stop-button'); stop.textContent='Stop'; document.querySelector('form').append(stop);
+  document.querySelector('#attachments').replaceChildren(); document.querySelector('#prompt-textarea').textContent='';
+  files.length=0; uploads.length=0; order.length=0;
+  setTimeout(() => {
+    message('assistant', 'assistant-' + turn, 'Created image', window.TEST_IMAGES[turn + 1]);
+    stop.remove();
+  }, 1200);
+});
+</script></body></html>

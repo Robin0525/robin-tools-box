@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = "ROBIN工具箱"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def run(args: list[str]) -> None:
@@ -28,10 +28,10 @@ def smoke_test_packaged(exe: Path) -> None:
             capture_output=True, encoding="utf-8", errors="strict",
         )
         modules = json.loads(completed.stdout)
-        if len(modules) != 2 or {item["id"] for item in modules} != {
-                "copy_path_context_menu", "scheduled_restart_restore"}:
+        if len(modules) != 3 or {item["id"] for item in modules} != {
+                "clipboard_link_opener", "copy_path_context_menu", "scheduled_restart_restore"}:
             raise RuntimeError(f"Packaged smoke test discovered unexpected modules: {modules!r}")
-        print("Packaged smoke test: 2 modules loaded", flush=True)
+        print("Packaged smoke test: 3 modules loaded", flush=True)
 
 
 def main() -> int:
@@ -40,11 +40,14 @@ def main() -> int:
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
         "--onefile", "--windowed", "--name", APP_NAME,
         "--paths", "src",
+        "--hidden-import", "robin_toolbox.modules.clipboard_link_opener.module",
         "--hidden-import", "robin_toolbox.modules.copy_path_context_menu.module",
         "--hidden-import", "robin_toolbox.modules.scheduled_restart_restore.module",
         "--hidden-import", "getpass", "--hidden-import", "xml.sax.saxutils",
         "--add-data",
         f"src{Path('/')}robin_toolbox{Path('/')}modules{';' if sys.platform == 'win32' else ':'}robin_toolbox/modules",
+        "--add-data",
+        f"src/robin_mockup/extension{';' if sys.platform == 'win32' else ':'}robin_mockup/extension",
         "run.py",
     ])
 
@@ -52,12 +55,17 @@ def main() -> int:
     if not exe.exists():
         raise FileNotFoundError(exe)
     smoke_test_packaged(exe)
+    if '--exe-only' in sys.argv:
+        print(f'Built: {exe}')
+        return 0
     release = ROOT / "release"
     release.mkdir(exist_ok=True)
     archive = release / f"{APP_NAME}-{VERSION}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.write(exe, exe.name)
         zf.write(ROOT / "README.md", "README.md")
+        zf.write(ROOT / "README_MOCKUP_STUDIO.md", "README_MOCKUP_STUDIO.md")
+        zf.write(ROOT / "CHANGELOG.md", "CHANGELOG.md")
         modules = ROOT / "src" / "robin_toolbox" / "modules"
         for path in sorted(modules.rglob("*")):
             if path.is_file() and "__pycache__" not in path.parts:

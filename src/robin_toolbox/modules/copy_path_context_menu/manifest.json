@@ -3,7 +3,7 @@
   "name": "路径复制右键菜单",
   "category": "资源管理器",
   "description": "为文件、文件夹和快捷方式添加 4 个静默复制路径菜单",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ROBIN",
   "danger_level": "medium",
   "entrypoint": "module:CopyPathContextMenuModule"

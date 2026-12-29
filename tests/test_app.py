@@ -14,6 +14,32 @@ def test_bundled_modules_dir_supports_source_and_frozen(monkeypatch, tmp_path):
     assert bundled_modules_dir() == tmp_path / "robin_toolbox" / "modules"
 
 
+def test_watcher_mode_runs_without_loading_the_toolbox_ui(monkeypatch):
+    import robin_toolbox.app as app
+
+    seen = []
+    monkeypatch.setattr(app, "run_clipboard_watcher", lambda interval, state_path=None, timeout=15: seen.append((interval, timeout)) or 0, raising=False)
+
+    assert app.main(["--clipboard-link-watcher"]) == 0
+    assert seen == [(500, 15)]
+
+
+def test_watcher_mode_passes_state_file_to_the_background_process(monkeypatch, tmp_path):
+    import robin_toolbox.app as app
+
+    seen = []
+    monkeypatch.setattr(app, "run_clipboard_watcher", lambda interval, state_path, timeout: seen.append((interval, state_path, timeout)) or 0, raising=False)
+
+    assert app.main(["--clipboard-link-watcher", "--clipboard-link-state", str(tmp_path / "watcher.json")]) == 0
+    assert seen == [(500, tmp_path / "watcher.json", 15)]
+
+
+def test_clipboard_module_manifest_version_rolls_out_the_top_dock():
+    manifest = json.loads((bundled_modules_dir() / "clipboard_link_opener" / "manifest.json").read_text(encoding="utf-8"))
+
+    assert manifest["version"] == "1.1.1"
+
+
 def test_prepare_modules_catalog_creates_persistent_editable_copy(tmp_path):
     catalog = prepare_modules_catalog(tmp_path, bundled_modules_dir())
     assert (catalog / "copy_path_context_menu" / "manifest.json").exists()
@@ -51,7 +77,7 @@ def test_service_filter_and_export(tmp_path):
     service.refresh()
     assert [x["id"] for x in service.cards("路径", "资源管理器")] == ["copy_path_context_menu"]
     output = service.export("copy_path_context_menu", tmp_path / "exports")
-    assert output.name == "copy_path_context_menu-1.0.0.zip" and output.exists()
+    assert output.name == "copy_path_context_menu-1.0.1.zip" and output.exists()
 
 
 class NullRegistry:

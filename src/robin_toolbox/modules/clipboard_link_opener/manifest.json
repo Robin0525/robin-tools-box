@@ -1,0 +1,10 @@
+{
+  "id": "clipboard_link_opener",
+  "name": "剪贴板链接打开器",
+  "category": "系统自动化",
+  "description": "复制含链接的文本后，弹窗选择浏览器打开或取消",
+  "version": "1.1.1",
+  "author": "ROBIN",
+  "danger_level": "low",
+  "entrypoint": "module:ClipboardLinkOpenerModule"
+}

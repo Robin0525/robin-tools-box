@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>ROBIN · Edge 连接器</title>
+<link rel="stylesheet" href="controller.css"></head><body><main>
+<div class="eyebrow">ROBIN / MOCKUP STUDIO</div><h1>让重复操作，自动完成。</h1>
+<p class="intro">连接后由扩展后台执行任务，切换或刷新本页不会中断队列。运行时请保持 Edge、任务页面和桌面工具开启。</p>
+<section><h2>连接桌面工具</h2><label for="token">粘贴桌面工具里的连接码</label><div class="row"><input id="token" type="password" autocomplete="off" placeholder="从桌面窗口点击「复制连接码」"><button id="connect">连接</button></div>
+<p id="status" role="status">尚未连接</p></section>
+<section><h2>当前任务</h2><p id="task">在桌面工具中选择目录、填写提示词，再开始队列。</p><pre id="log"></pre></section>
+<p class="foot">直接打开你提供的对话链接，按顺序发送每张设计图，只保存对应回复的图片。遇到登录、验证码、额度限制或无法识别的页面时，回到桌面工具查看提示并继续。</p>
+</main><script src="controller.js"></script></body></html>

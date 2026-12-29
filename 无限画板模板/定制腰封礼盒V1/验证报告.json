@@ -1,0 +1,22 @@
+{
+  "passed": 12,
+  "checks": [
+    "live snapshot has all 52 unique nodes",
+    "all 92 connections target existing nodes",
+    "five requested source groups and separate master group",
+    "group membership and member ordering match live state",
+    "all 11 generation nodes are idle single-image non-cartesian configs",
+    "nine numbered outputs are in visual order",
+    "actual frontend resolver reads all five source text cards into shots 01-08",
+    "empty reference placeholders are not passed as real images",
+    "actual frontend resolver collects all 12 image references, not one per group",
+    "new group images are dynamically included without rewiring",
+    "flat sleeve output excludes box/product/master image references",
+    "dimensions and print limitations are explicitly recorded"
+  ],
+  "liveNodeCount": 52,
+  "liveConnectionCount": 92,
+  "source": "actual upstream frontend TypeScript resolver, dependency stubs only for i18n/storage/registry",
+  "imageGenerationPerformed": false,
+  "syntheticFixtures": "in-memory unit reference markers only; never uploaded or submitted to model"
+}

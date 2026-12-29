@@ -1,0 +1,988 @@
+{
+  "projectId": "IehN_DIrJ0kXudl7ZIYCj",
+  "title": "无限画布 9",
+  "nodes": [
+    {
+      "id": "giftbox-v1-overview",
+      "type": "text",
+      "title": "定制腰封礼盒｜7 图横向测试版",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 1920,
+      "height": 460,
+      "metadata": {
+        "content": "只做 7 张，全部 4:3 横向。\n01 合盖腰封 → 02 开盒完整组合 → 03 盒内组合细节 → 04 手捧合盖礼盒 → 05 合盖场景 → 06 无腰封尺寸图 → 07 腰封平面。\n产品 A/B/C 只用于开盒图的装盒组合，不生成任何单品上架图。\n先填五组真实素材与开盒组装单，按 01→07 测试。01/02 的合格结果直接作为后续参考，不额外生成母版。\n各配置只读取必要素材；图中不要腰封的，不连接腰封。空素材不会程序级阻断生图，请先检查。",
+        "status": "success",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "giftbox-v1-input-heading",
+      "type": "text",
+      "title": "A｜五个原始素材组",
+      "position": {
+        "x": 0,
+        "y": 500
+      },
+      "width": 860,
+      "height": 160,
+      "metadata": {
+        "content": "同一组内可以继续添加真实图片与文本；确保新素材确实成为该组成员。图片请使用清晰、无遮挡的原图。",
+        "status": "success",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "giftbox-v1-product-a",
+      "type": "group",
+      "title": "产品 A｜图片与规格",
+      "position": {
+        "x": 0,
+        "y": 700
+      },
+      "width": 860,
+      "height": 620,
+      "metadata": {
+        "status": "idle",
+        "elementOrderIds": [
+          "giftbox-v1-product-a-info",
+          "giftbox-v1-product-a-image-1",
+          "giftbox-v1-product-a-image-2"
+        ]
+      }
+    },
+    {
+      "id": "giftbox-v1-product-a-info",
+      "type": "text",
+      "title": "产品 A｜图片与规格｜填写信息",
+      "position": {
+        "x": 20,
+        "y": 768
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "【这是同一件产品的资料，不是备选组合】\n产品名称：[待填写]\n放入礼盒数量：[待填写]\n外观／颜色／材质：[待填写]\n实际尺寸及单位：[待填写]\n包装状态：裸装／独立包装 [待选择]\n摆放朝向／位置：[待填写]\n必须保留的图案、Logo、文字：[待填写]\n不能改变的特征：[待填写]\n是否随盒出售：是／否 [待选择]\n\n图片：主视角 + 侧面／关键细节；有更多图请直接加入本组。\n未填字段不是事实。不得猜测数量、尺寸或外观。",
+        "status": "success",
+        "fontSize": 14,
+        "groupId": "giftbox-v1-product-a"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-a-image-1",
+      "type": "image",
+      "title": "产品 A｜上传主视角图片",
+      "position": {
+        "x": 297.3333333333333,
+        "y": 768
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-product-a"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-a-image-2",
+      "type": "image",
+      "title": "产品 A｜上传细节／侧面图片",
+      "position": {
+        "x": 574.6666666666666,
+        "y": 768
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-product-a"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-b",
+      "type": "group",
+      "title": "产品 B｜图片与规格",
+      "position": {
+        "x": 0,
+        "y": 1400
+      },
+      "width": 860,
+      "height": 620,
+      "metadata": {
+        "status": "idle",
+        "elementOrderIds": [
+          "giftbox-v1-product-b-info",
+          "giftbox-v1-product-b-image-1",
+          "giftbox-v1-product-b-image-2"
+        ]
+      }
+    },
+    {
+      "id": "giftbox-v1-product-b-info",
+      "type": "text",
+      "title": "产品 B｜图片与规格｜填写信息",
+      "position": {
+        "x": 20,
+        "y": 1468
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "【这是同一件产品的资料，不是备选组合】\n产品名称：[待填写]\n放入礼盒数量：[待填写]\n外观／颜色／材质：[待填写]\n实际尺寸及单位：[待填写]\n包装状态：裸装／独立包装 [待选择]\n摆放朝向／位置：[待填写]\n必须保留的图案、Logo、文字：[待填写]\n不能改变的特征：[待填写]\n是否随盒出售：是／否 [待选择]\n\n图片：主视角 + 侧面／关键细节；有更多图请直接加入本组。\n未填字段不是事实。不得猜测数量、尺寸或外观。",
+        "status": "success",
+        "fontSize": 14,
+        "groupId": "giftbox-v1-product-b"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-b-image-1",
+      "type": "image",
+      "title": "产品 B｜上传主视角图片",
+      "position": {
+        "x": 297.3333333333333,
+        "y": 1468
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-product-b"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-b-image-2",
+      "type": "image",
+      "title": "产品 B｜上传细节／侧面图片",
+      "position": {
+        "x": 574.6666666666666,
+        "y": 1468
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-product-b"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-c",
+      "type": "group",
+      "title": "产品 C｜图片与规格",
+      "position": {
+        "x": 0,
+        "y": 2100
+      },
+      "width": 860,
+      "height": 620,
+      "metadata": {
+        "status": "idle",
+        "elementOrderIds": [
+          "giftbox-v1-product-c-info",
+          "giftbox-v1-product-c-image-1",
+          "giftbox-v1-product-c-image-2"
+        ]
+      }
+    },
+    {
+      "id": "giftbox-v1-product-c-info",
+      "type": "text",
+      "title": "产品 C｜图片与规格｜填写信息",
+      "position": {
+        "x": 20,
+        "y": 2168
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "【这是同一件产品的资料，不是备选组合】\n产品名称：[待填写]\n放入礼盒数量：[待填写]\n外观／颜色／材质：[待填写]\n实际尺寸及单位：[待填写]\n包装状态：裸装／独立包装 [待选择]\n摆放朝向／位置：[待填写]\n必须保留的图案、Logo、文字：[待填写]\n不能改变的特征：[待填写]\n是否随盒出售：是／否 [待选择]\n\n图片：主视角 + 侧面／关键细节；有更多图请直接加入本组。\n未填字段不是事实。不得猜测数量、尺寸或外观。",
+        "status": "success",
+        "fontSize": 14,
+        "groupId": "giftbox-v1-product-c"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-c-image-1",
+      "type": "image",
+      "title": "产品 C｜上传主视角图片",
+      "position": {
+        "x": 297.3333333333333,
+        "y": 2168
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-product-c"
+      }
+    },
+    {
+      "id": "giftbox-v1-product-c-image-2",
+      "type": "image",
+      "title": "产品 C｜上传细节／侧面图片",
+      "position": {
+        "x": 574.6666666666666,
+        "y": 2168
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-product-c"
+      }
+    },
+    {
+      "id": "giftbox-v1-sleeve",
+      "type": "group",
+      "title": "定制腰封｜设计与印刷规则",
+      "position": {
+        "x": 0,
+        "y": 2800
+      },
+      "width": 860,
+      "height": 620,
+      "metadata": {
+        "status": "idle",
+        "elementOrderIds": [
+          "giftbox-v1-sleeve-info",
+          "giftbox-v1-sleeve-image-1",
+          "giftbox-v1-sleeve-image-2"
+        ]
+      }
+    },
+    {
+      "id": "giftbox-v1-sleeve-info",
+      "type": "text",
+      "title": "定制腰封｜设计与印刷规则｜填写信息",
+      "position": {
+        "x": 20,
+        "y": 2868
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "【腰封设计依据】\n主题／送礼对象／使用场合：[待填写]\n平面设计原稿：请上传到本组\n品牌名、定制姓名、日期、祝福原文：[待填写；保留准确拼写]\n文字内容是否允许改写：不允许（默认）\n腰封实际宽×长及单位：[待填写]\n正面／背面／侧面分区与方向：[待填写]\n套在礼盒上的位置和朝向：[待填写]\n颜色／纸张／工艺：[待填写]\n折线／接缝／粘口／出血参数：[待填写；无则不编造]\n\n平面设计是视觉与文字的唯一依据；上盒参考仅解释包裹方式。\n07 类平面展示是商品展示图，不等于印厂生产刀模文件。",
+        "status": "success",
+        "fontSize": 14,
+        "groupId": "giftbox-v1-sleeve"
+      }
+    },
+    {
+      "id": "giftbox-v1-sleeve-image-1",
+      "type": "image",
+      "title": "腰封｜上传高清平面设计原稿",
+      "position": {
+        "x": 297.3333333333333,
+        "y": 2868
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-sleeve"
+      }
+    },
+    {
+      "id": "giftbox-v1-sleeve-image-2",
+      "type": "image",
+      "title": "腰封｜可选：上盒位置／折叠示意",
+      "position": {
+        "x": 574.6666666666666,
+        "y": 2868
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-sleeve"
+      }
+    },
+    {
+      "id": "giftbox-v1-box",
+      "type": "group",
+      "title": "礼品盒｜结构与尺寸",
+      "position": {
+        "x": 0,
+        "y": 3500
+      },
+      "width": 860,
+      "height": 620,
+      "metadata": {
+        "status": "idle",
+        "elementOrderIds": [
+          "giftbox-v1-box-info",
+          "giftbox-v1-box-image-1",
+          "giftbox-v1-box-image-2"
+        ]
+      }
+    },
+    {
+      "id": "giftbox-v1-box-info",
+      "type": "text",
+      "title": "礼品盒｜结构与尺寸｜填写信息",
+      "position": {
+        "x": 20,
+        "y": 3568
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "【礼盒真实规格】\n盒型／开合结构：[待填写]\n盒体与盒盖颜色、材质、表面工艺：[待填写]\n外部长×宽×高及单位：[待填写]\n内部可用长×宽×高及单位：[待填写]\n内托／分隔／填充物与颜色：[待填写]\n开盖角度／盖子是否分离：[待填写]\n腰封的包裹方向与适配规则：[待填写]\n尺寸图必须标注的数值与文案：[待填写]\n画面中哪些配件不随盒出售：[待填写]\n\n请提供同一款礼盒的开盒与合盖图片。不得把外尺寸当成内部可装尺寸。\n缺失真实尺寸时，尺寸图暂停，不输出猜测数值。",
+        "status": "success",
+        "fontSize": 14,
+        "groupId": "giftbox-v1-box"
+      }
+    },
+    {
+      "id": "giftbox-v1-box-image-1",
+      "type": "image",
+      "title": "礼盒｜上传合盖外观图片",
+      "position": {
+        "x": 297.3333333333333,
+        "y": 3568
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-box"
+      }
+    },
+    {
+      "id": "giftbox-v1-box-image-2",
+      "type": "image",
+      "title": "礼盒｜上传开盖内部图片",
+      "position": {
+        "x": 574.6666666666666,
+        "y": 3568
+      },
+      "width": 265.3333333333333,
+      "height": 532,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-box"
+      }
+    },
+    {
+      "id": "giftbox-v1-global-rules",
+      "type": "text",
+      "title": "共用约束｜4:3 横向，按场景取材",
+      "position": {
+        "x": 1100,
+        "y": 700
+      },
+      "width": 900,
+      "height": 680,
+      "metadata": {
+        "content": "全部输出 4:3 横向、单张、真实商业摄影；只依据本配置实际连接的素材与拍摄任务，不索取或脑补未连接素材。\n产品 A/B/C 仅在开盒完整组合、盒内组合细节两张图中出现，且始终装在礼盒内部；不生成任何单品上架图。\n合盖图不能透视盒内或把产品摆在盒外；不展示腰封的图不能新增腰封或复制其图案。\n同款可见的盒型、颜色、材质、尺寸及腰封设计保持一致，图片角度不代表商品数量；不得虚构赠品或商品信息。\n原稿文字与定制姓名必须准确，不改写、不翻译。尺寸只用已确认真实数值，缺数值先补充。无水印、无额外营销标题。\n[待填写] 不是事实。参考图只用于已明确的外观或摆位，不覆盖原始规格。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-assembly",
+      "type": "text",
+      "title": "开盒组装锁定单｜仅供 02/03 使用",
+      "position": {
+        "x": 1100,
+        "y": 1480
+      },
+      "width": 900,
+      "height": 850,
+      "metadata": {
+        "content": "【单个礼盒 SKU 的组装说明】\nSKU／项目名称：[待填写]\n产品 A：名称／数量／位置／朝向 [待填写]\n产品 B：名称／数量／位置／朝向 [待填写]\n产品 C：名称／数量／位置／朝向 [待填写]\n盒内垫料、内托、分隔与层次：[待填写]\n产品之间的相对位置：[待填写]\n合盖后腰封位置、方向、正反面：[待填写]\n开盒时腰封如何处理：取下平放在盒旁（默认；可改）\n允许出现的包装配件：[待填写]\n禁止出现的额外物品：[待填写]\n整套背景／色调／视觉风格：[待填写]\n手捧图选择：合盖礼盒（默认；可改）\n场景图的具体场合／地点／季节：[待填写]\n细节图对应必须展示的部位：[待填写]\n\n【母版验收】先验证产品确实放得进盒子；A/B/C 数量、位置与比例正确；再验证合盖状态和腰封包裹方向。\n标为“已确认”的母版必须与原始资料一致；不合格则只重跑母版，不进入批量出图。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-master-guide",
+      "type": "text",
+      "title": "B｜复用前两张成片，不额外生图",
+      "position": {
+        "x": 2200,
+        "y": 0
+      },
+      "width": 1000,
+      "height": 440,
+      "metadata": {
+        "content": "先生成 01 合盖图和 02 开盒图；验收合格后，将结果分别放入下方两个参考位置。\n合盖参考只连手捧和合盖场景；开盒参考只连盒内组合细节。\n参考组本身不接到任何生成配置，避免开盒、闭盒或腰封信息串线。\n删除了原有两个额外母版生成配置，本测试只保留七个出图配置。",
+        "status": "success",
+        "fontSize": 18
+      }
+    },
+    {
+      "id": "giftbox-v1-master-group",
+      "type": "group",
+      "title": "已确认参考｜复用 01 合盖 / 02 开盒",
+      "position": {
+        "x": 1627.211654643435,
+        "y": 2511.490378260778
+      },
+      "width": 900,
+      "height": 650,
+      "metadata": {
+        "status": "idle",
+        "elementOrderIds": [
+          "giftbox-v1-master-open",
+          "giftbox-v1-master-closed"
+        ]
+      }
+    },
+    {
+      "id": "giftbox-v1-master-open",
+      "type": "image",
+      "title": "放入 02 合格开盒图｜仅供 03 参考",
+      "position": {
+        "x": 1647.211654643435,
+        "y": 2579.490378260778
+      },
+      "width": 424,
+      "height": 562,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-master-group"
+      }
+    },
+    {
+      "id": "giftbox-v1-master-closed",
+      "type": "image",
+      "title": "放入 01 合格合盖图｜仅供 04/05 参考",
+      "position": {
+        "x": 2083.211654643435,
+        "y": 2579.490378260778
+      },
+      "width": 424,
+      "height": 562,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "freeResize": false,
+        "groupId": "giftbox-v1-master-group"
+      }
+    },
+    {
+      "id": "giftbox-v1-shots-guide",
+      "type": "text",
+      "title": "C｜只输出 7 张，全部 4:3 横向",
+      "position": {
+        "x": 3400,
+        "y": 0
+      },
+      "width": 1580,
+      "height": 460,
+      "metadata": {
+        "content": "01 合盖腰封｜02 开盒完整组合｜03 盒内组合细节｜04 手捧合盖礼盒｜05 合盖场景｜06 礼盒尺寸（无腰封）｜07 腰封平面。\n产品素材只接 02/03；腰封只接 01/04/05/07。\n第 03 张是盒内组合近景，不是 A/B/C 的单品照片。\n各行按编号逐次生成，连线不自动执行队列；未填齐真实素材前不生图。",
+        "status": "success",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-01-prompt",
+      "type": "text",
+      "title": "01｜合盖展示腰封｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 600
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向商业商品摄影。同款礼盒完全合盖，套好一条定制腰封，前上方约 35–45 度展示正面设计与包裹方式。准确还原盒型、材质、颜色、腰封图案与原文。简洁背景，保留自然阴影，主体完整。只展示包装外观：不打开、不透明化盒体，不出现任何盒内产品，不把产品摆在盒外。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-01-config",
+      "type": "config",
+      "title": "01｜生成：合盖展示腰封",
+      "position": {
+        "x": 4100,
+        "y": 600
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-02-prompt",
+      "type": "text",
+      "title": "02｜开盒展示完整组合｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 1280
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向，展示同一礼盒打开后的完整组装效果。按开盒组装锁定单，把产品 A/B/C 的规定数量、朝向与相对位置装入盒内，保持真实尺寸、内托、分隔与填充关系。俯视略带角度，清楚看见所有随盒产品。各组内多张图片只是同一产品的不同参考，不增加数量。产品必须留在礼盒内，不拆成单品陈列。此图不展示腰封：不要套着、悬空或放在盒旁，也不添加腰封图案。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-02-config",
+      "type": "config",
+      "title": "02｜生成：开盒展示完整组合",
+      "position": {
+        "x": 4100,
+        "y": 1280
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-03-prompt",
+      "type": "text",
+      "title": "03｜盒内组合细节｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 1960
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向，拍摄开盒礼盒内部的组合细节，而非单个产品上架照。沿用已确认开盒参考的数量、位置、朝向与填充方式，近距离展示产品之间的组合关系、内托、材质和装盒层次。画面保留明确的盒内壁、内托以及相邻产品，证明内容仍装在同一礼盒里。不得把任一产品取出、孤立成单品主图或替换 A/B/C。此图不展示任何腰封。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-03-config",
+      "type": "config",
+      "title": "03｜生成：盒内组合细节",
+      "position": {
+        "x": 4100,
+        "y": 1960
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-06-prompt",
+      "type": "text",
+      "title": "04｜手捧合盖礼盒｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 2640
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向，一双自然的人手捧着同一款完全合盖的礼盒，定制腰封主设计朝镜头，不遮挡关键文字。沿用合盖参考中的盒型、颜色、腰封位置与方向，手指数量和受力自然，礼盒与手的比例依据实际尺寸。背景简洁柔和，仅保留必要的手腕。只展示礼盒外观：不能开盖、透视或在盒外出现内装产品。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-06-config",
+      "type": "config",
+      "title": "04｜生成：手捧合盖礼盒",
+      "position": {
+        "x": 4100,
+        "y": 2640
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-07-prompt",
+      "type": "text",
+      "title": "05｜合盖礼盒场景｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 3320
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向，将同一款合盖且套好定制腰封的礼盒放进符合赠礼场合的环境，盒型、颜色、腰封与合盖参考一致。赠礼场合：[待填写]；环境／季节：[待填写]。少量外部道具从属于主体，不被误认为随盒商品。不得自行指定未提供的节日或主题。礼盒保持完全关闭，不展示内装产品，不把 A/B/C 放在场景中。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-07-config",
+      "type": "config",
+      "title": "05｜生成：合盖礼盒场景",
+      "position": {
+        "x": 4100,
+        "y": 3320
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-08-prompt",
+      "type": "text",
+      "title": "06｜礼盒尺寸图（无腰封）｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 4000
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向，只展示礼盒本体及真实尺寸，不展示腰封、不展示内装产品。以合盖盒体的清晰角度分别标注真实外部长、宽、高和单位，箭头与方向准确对应，文字不遮挡盒体。不把内尺寸当外尺寸，不从照片估算数值，不自行换算单位。真实数值仍缺失或为 [待填写] 时先补充资料再生成。背景干净，不添加产品功效或营销文案。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-08-config",
+      "type": "config",
+      "title": "06｜生成：礼盒尺寸图（无腰封）",
+      "position": {
+        "x": 4100,
+        "y": 4000
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-09-prompt",
+      "type": "text",
+      "title": "07｜腰封设计平面｜拍摄任务",
+      "position": {
+        "x": 3400,
+        "y": 4680
+      },
+      "width": 580,
+      "height": 560,
+      "metadata": {
+        "content": "4:3 横向画面中完整平放展示已提供的腰封设计原稿，保持设计原有长宽比例，必要时以留白适配横向画幅，不能拉伸原稿。精确保留原版式、图案、颜色及所有定制文字；不再设计、不翻译、不补写文字。仅展示腰封平面，不出现礼盒、产品、手或上盒效果。不猜测刀模、出血、折线；此图仅是商品详情展示，不是印厂生产文件。要求完全保真时直接使用原始高清设计稿。",
+        "status": "success",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "giftbox-v1-shot-09-config",
+      "type": "config",
+      "title": "07｜生成：腰封设计平面",
+      "position": {
+        "x": 4100,
+        "y": 4680
+      },
+      "width": 440,
+      "height": 430,
+      "metadata": {
+        "content": "",
+        "status": "idle",
+        "generationMode": "image",
+        "composerContent": "",
+        "prompt": "只执行本节点已连接的拍摄任务与必要素材，生成单张 4:3 横向商品图。",
+        "model": "l6PqBg9sqYrg4jATJeV1w::gpt-image-2",
+        "size": "4:3",
+        "quality": "auto",
+        "count": 1,
+        "batchEnabled": false,
+        "batchExecutionMode": "sequential"
+      }
+    },
+    {
+      "id": "giftbox-v1-usage",
+      "type": "text",
+      "title": "测试方式｜七张，不多跑母版",
+      "position": {
+        "x": 1100,
+        "y": 3450
+      },
+      "width": 900,
+      "height": 700,
+      "metadata": {
+        "content": "填写真实素材与开盒组装锁定单。先做 01 合盖、02 开盒，确认后分别把图片放入对应参考位，再做 03–07。\n02/03 不展示腰封；06 只画无腰封礼盒与真实尺寸；07 只用腰封平面原稿及设计说明。\n03 必须保留盒内组合关系，不把产品取出或拍成单品。\n场景信息直接填在 05 拍摄任务卡，不向合盖图传入整张产品组装单。\n资料有变时，只重跑受影响的配置；不启用元素组随机组合批量处理。",
+        "status": "success",
+        "fontSize": 18
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "RqfWncHAqGKNVQrCiIPMj",
+      "fromNodeId": "giftbox-v1-box",
+      "toNodeId": "giftbox-v1-shot-01-config"
+    },
+    {
+      "id": "vNgoDpvvZsCLwQzPXjhhQ",
+      "fromNodeId": "giftbox-v1-sleeve",
+      "toNodeId": "giftbox-v1-shot-01-config"
+    },
+    {
+      "id": "8OJZN81DWvKbI4GdWJin7",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-01-config"
+    },
+    {
+      "id": "rBvpmgID320gNJYnWyicw",
+      "fromNodeId": "giftbox-v1-shot-01-prompt",
+      "toNodeId": "giftbox-v1-shot-01-config"
+    },
+    {
+      "id": "22tvHCG4MdZOa4Ofj5_Io",
+      "fromNodeId": "giftbox-v1-box",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "JnjZFwezij8b_fKg6V-bc",
+      "fromNodeId": "giftbox-v1-product-a",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "is4GVFyilE6-_oTDIl2R9",
+      "fromNodeId": "giftbox-v1-product-b",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "-0dePpFucpBzKoLhNafh8",
+      "fromNodeId": "giftbox-v1-product-c",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "_4g1SbdSaG-HqavehpU0w",
+      "fromNodeId": "giftbox-v1-assembly",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "V_3fGKenoyCh51D5rhIRS",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "XeK0eAyTSYH8WV_iIczlO",
+      "fromNodeId": "giftbox-v1-shot-02-prompt",
+      "toNodeId": "giftbox-v1-shot-02-config"
+    },
+    {
+      "id": "nxO7y9lY2G96d8x14SJwq",
+      "fromNodeId": "giftbox-v1-box",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "GkOeXGLh2eTO8p9DYg2s2",
+      "fromNodeId": "giftbox-v1-product-a",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "xF5FsSLUb41OQzSUT0wX6",
+      "fromNodeId": "giftbox-v1-product-b",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "dGitmuys1VoWgCFyNfaTm",
+      "fromNodeId": "giftbox-v1-product-c",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "osz8pkkO4QyAeP9hUqAyS",
+      "fromNodeId": "giftbox-v1-assembly",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "x1KFprPpAx6nrEV4_wkrY",
+      "fromNodeId": "giftbox-v1-master-open",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "SPfKiVzmTQov3gEYA4zRR",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "NuFmKMm8zIn3H4StsE3Vk",
+      "fromNodeId": "giftbox-v1-shot-03-prompt",
+      "toNodeId": "giftbox-v1-shot-03-config"
+    },
+    {
+      "id": "4gLBAxGH6UE8IiJ-eZFVa",
+      "fromNodeId": "giftbox-v1-box",
+      "toNodeId": "giftbox-v1-shot-06-config"
+    },
+    {
+      "id": "yJ3ASbQ9qdMXiuj1YLwys",
+      "fromNodeId": "giftbox-v1-sleeve",
+      "toNodeId": "giftbox-v1-shot-06-config"
+    },
+    {
+      "id": "HZZKIAssy11zbVZwhPtvG",
+      "fromNodeId": "giftbox-v1-master-closed",
+      "toNodeId": "giftbox-v1-shot-06-config"
+    },
+    {
+      "id": "LK5VyW7s8nxBHFhnp_PNC",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-06-config"
+    },
+    {
+      "id": "fEO606W2rPaIIupXTWoMQ",
+      "fromNodeId": "giftbox-v1-shot-06-prompt",
+      "toNodeId": "giftbox-v1-shot-06-config"
+    },
+    {
+      "id": "AxATRv0YNGXPUUROEFwC3",
+      "fromNodeId": "giftbox-v1-box",
+      "toNodeId": "giftbox-v1-shot-07-config"
+    },
+    {
+      "id": "IGFTCxewfNf-ROz-xOfsd",
+      "fromNodeId": "giftbox-v1-sleeve",
+      "toNodeId": "giftbox-v1-shot-07-config"
+    },
+    {
+      "id": "1EO9JvcuW6o1NcnZ5zkYI",
+      "fromNodeId": "giftbox-v1-master-closed",
+      "toNodeId": "giftbox-v1-shot-07-config"
+    },
+    {
+      "id": "es0rjYbWty-W1JQLjWtmd",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-07-config"
+    },
+    {
+      "id": "NjgoB_liQBNpFx2Sf0fOw",
+      "fromNodeId": "giftbox-v1-shot-07-prompt",
+      "toNodeId": "giftbox-v1-shot-07-config"
+    },
+    {
+      "id": "T0DQ5hg65_ROnOzZ-I44p",
+      "fromNodeId": "giftbox-v1-box",
+      "toNodeId": "giftbox-v1-shot-08-config"
+    },
+    {
+      "id": "o4b2OStDmJOSoVVxcg7Ub",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-08-config"
+    },
+    {
+      "id": "EP5pTIxPjtcwdM2eyD8Y3",
+      "fromNodeId": "giftbox-v1-shot-08-prompt",
+      "toNodeId": "giftbox-v1-shot-08-config"
+    },
+    {
+      "id": "pw9aHZEBsp0WJX9rdb8bj",
+      "fromNodeId": "giftbox-v1-sleeve-info",
+      "toNodeId": "giftbox-v1-shot-09-config"
+    },
+    {
+      "id": "lundPi7MwmfMTIBDEe0kt",
+      "fromNodeId": "giftbox-v1-sleeve-image-1",
+      "toNodeId": "giftbox-v1-shot-09-config"
+    },
+    {
+      "id": "PdHU_eGLsIsiVHp_nHavW",
+      "fromNodeId": "giftbox-v1-global-rules",
+      "toNodeId": "giftbox-v1-shot-09-config"
+    },
+    {
+      "id": "AJ__KPZsWrNnpzmy67Z0u",
+      "fromNodeId": "giftbox-v1-shot-09-prompt",
+      "toNodeId": "giftbox-v1-shot-09-config"
+    }
+  ],
+  "selectedNodeIds": [],
+  "viewport": {
+    "x": -393.95301591437374,
+    "y": -213.8561419168841,
+    "k": 0.8787599454818833
+  }
+}
