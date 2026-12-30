@@ -164,8 +164,6 @@ class RobinToolboxApp:
             button.pack(fill="x", pady=3); self.nav_buttons[category] = button
         ttk.Label(sidebar, text="工作区", style="SideSection.TLabel").pack(anchor="w", pady=(28, 8))
         ttk.Button(sidebar, text="↻   刷新模块", style="Nav.TButton", command=self.refresh).pack(fill="x", pady=3)
-        ttk.Button(sidebar, text="▧   样机批量生成", style="Nav.TButton", command=self.open_mockup_studio).pack(fill="x", pady=3)
-        ttk.Button(sidebar, text="＋   开发新模块", style="Nav.TButton", command=self.development_help).pack(fill="x", pady=3)
         ttk.Button(sidebar, text="i   关于工具箱", style="Nav.TButton", command=self.about).pack(fill="x", pady=3)
         ttk.Label(sidebar, text="本地运行 · 不收集凭据", style="SidebarSub.TLabel").pack(side="bottom", anchor="w")
 
@@ -307,28 +305,10 @@ class RobinToolboxApp:
             folder = filedialog.askdirectory(title="选择导出目录")
             if folder: self.write_log("已导出：" + str(self.service.export(module_id, folder)))
 
-    def open_mockup_studio(self):
-        from tkinter import messagebox
-        try:
-            from robin_mockup.gui import MockupApp
-            window = self.tk.Toplevel(self.root)
-            try:
-                MockupApp(window)
-            except Exception:
-                window.destroy()
-                raise
-        except Exception as exc:
-            messagebox.showerror("样机批量生成", f"无法打开：{exc}\n请检查是否已打开，或使用独立版 ROBIN样机批量生成.exe。", parent=self.root)
-
     def about(self):
         from tkinter import messagebox
-        messagebox.showinfo("关于 ROBIN 工具箱", "ROBIN 工具箱 1.1.0\nWindows 10 · Python + Tkinter\n本地运行，不收集密码或 PIN。")
+        messagebox.showinfo("关于 ROBIN 工具箱", "ROBIN 工具箱 1.2.0\nWindows 10/11 · Python + Tkinter\n本地运行，不收集密码或 PIN。")
 
-    def development_help(self):
-        from tkinter import messagebox
-        path = Path(__file__).parents[2] / "docs" / "DEVELOPING_MODULES.md"
-        if path.exists(): os.startfile(path)
-        else: messagebox.showinfo("开发新模块", "复制 examples/module_template 到 modules 目录，填写 manifest.json 后刷新。")
 
 
 def main(argv=None):

@@ -1,6 +1,6 @@
 # ROBIN 工具箱
 
-ROBIN 工具箱是一个面向 Windows 10/11 的本地系统小工具管理器，用于统一归档、配置、启用、停用和分发个人开发的系统功能。
+ROBIN 工具箱 1.2.0 是一个面向 Windows 10/11 的本地系统小工具管理器，用于统一归档、配置、启用、停用和分发个人开发的系统功能。
 
 当前内置三个模块：
 
@@ -22,7 +22,6 @@ ROBIN 工具箱是一个面向 Windows 10/11 的本地系统小工具管理器�
 
 ## 快速开始
 
-新增 **样机批量生成** 独立工具：通过 Edge 当前登录的 ChatGPT 账号，逐张上传设计图和全部样机，提交提示词、等待生成并保存结果。源码运行 `python run_mockup.py`，也可从工具箱侧栏打开。首次需加载 Edge 连接器，详见 [使用说明](docs/MOCKUP_STUDIO.md)。接手开发前请阅读 [样机工具开发接管说明](README_MOCKUP_STUDIO.md) 和 [版本记录](CHANGELOG.md)。独立 EXE 构建：`python scripts/build_mockup.py`。
 
 要求：Windows 10/11、Python 3.11+。
 
@@ -41,23 +40,6 @@ python run.py --check
 ```bash
 python -m pytest -q
 ```
-
-## 千月蓝牙命令行控制
-
-工具箱附带 `bluesoleil-cli`，它直接调用千月蓝牙/BlueSoleil 安装的 `BsSDK.dll`，不依赖 Windows 蓝牙设置，也不使用桌面点击。
-
-```bash
-# 查看千月蓝牙自己的设备和服务连接状态
-bluesoleil-cli status --json
-
-# 断开全部千月蓝牙服务连接，并重新查询验证
-bluesoleil-cli disconnect --json
-
-# 只断开名称中包含“猫王”的设备
-bluesoleil-cli disconnect --name "猫王" --json
-```
-
-`disconnect` 是幂等操作：如果已经断开，会返回 `already_disconnected: true` 和 `verified_disconnected: true`。该命令只释放当前连接，不删除配对、不卸载驱动，也不停止 `BlueSoleilCS` 服务。
 
 ## 界面功能
 
@@ -117,8 +99,6 @@ src/robin_toolbox/modules/<module_id>/
 - `get_config()` / `set_config()`：配置读写
 - `details()`：详情和安全说明
 
-开发新模块时复制 `examples/module_template`，将目录名与 manifest 的 `id` 保持一致，然后放入 `src/robin_toolbox/modules` 并刷新。完整说明见 [docs/DEVELOPING_MODULES.md](docs/DEVELOPING_MODULES.md)。
-
 打包版首次运行会把内置模块复制到：
 
 ```text
@@ -136,7 +116,7 @@ src/robin_toolbox/modules/<module_id>/
 └── modules/...   # 模块运行资源
 ```
 
-源码、测试和模块模板位于本项目；运行时配置不会写入源码仓库。
+源码和测试位于本项目；运行时配置不会写入源码仓库。
 
 ## 现有功能迁移
 
@@ -186,7 +166,7 @@ build.bat
 
 ```text
 dist\ROBIN工具箱.exe
-release\ROBIN工具箱-1.1.0.zip
+release\ROBIN工具箱-1.2.0.zip
 ```
 
 ZIP 包包含 EXE、README 和模块源码，便于分发与二次开发。
@@ -203,13 +183,12 @@ src/robin_toolbox/
 ├── runner.py
 └── modules/
 tests/
-docs/
-examples/module_template/
+scripts/
 ```
 
 ## 分发建议
 
-- 普通使用者：分发 `release/ROBIN工具箱-1.1.0.zip`。
+- 普通使用者：分发 `release/ROBIN工具箱-1.2.0.zip`。
 - 开发者：分发完整源码仓库。
 - 接收者第一次启动时不会自动启用任何模块。
 - 启用系统自动化前，应先核对重启时间、应用路径和未保存文件风险。
